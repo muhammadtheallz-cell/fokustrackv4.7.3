@@ -1,0 +1,33 @@
+{
+  "name": "fokustrack",
+  "private": true,
+  "version": "4.7.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "audit:syntax": "node scripts/check-syntax.mjs",
+    "test:focus": "node --test tests/focus-timer.test.mjs",
+    "audit": "npm run audit:syntax && node --check public/push-handler.js && node --check server/index.mjs && node --check server/security.mjs && node --check server/push-guards.mjs && node --check server/scripts/generate-vapid-keys.mjs && npm test",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "8.3.8",
+    "vite-plugin-pwa": "2.0.0"
+  },
+  "description": "Mobile-first personal productivity PWA with local reminders, focus timer, habits, planning and finance tracking.",
+  "engines": {
+    "node": "22.x"
+  }
+}
